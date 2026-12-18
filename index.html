@@ -101,6 +101,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--orange);outline-
 textarea{resize:vertical;min-height:110px}
 form .btn{width:100%}
 .form-note{font-size:13px;color:var(--muted);margin-top:12px}
+.form-status{font-size:14px;margin-top:12px}
+.form-status.error{color:#b42318}
 .side-note{font-size:15px;color:var(--muted)}
 .side-note h3{font-size:18px;margin-bottom:8px;margin-top:24px}
 .side-note h3:first-child{margin-top:0}
@@ -253,7 +255,7 @@ footer nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
    <h2>Ready to cut response time at your facility?</h2>
    <p class="lead">Tell us about your cold-chain site and we will show you how a pilot would work.</p>
    <div class="contact-grid">
-    <form name="pilot" method="POST" action="https://REPLACE-YOUR-FORM-ENDPOINT.com/your-form-id">
+    <form name="pilot" method="POST" action="https://formspree.io/f/xljnwbzd">
      <label for="name">Your name</label>
      <input id="name" name="name" type="text" autocomplete="name" required>
 
@@ -263,18 +265,20 @@ footer nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
      <label for="email">Work email</label>
      <input id="email" name="email" type="email" autocomplete="email" required>
 
-     <label for="site">Facility type</label>
-     <select id="site" name="site">
-      <option>Pharmaceutical cold storage</option>
-      <option>Food & beverage cold chain</option>
-      <option>Industrial HVAC</option>
-      <option>Other</option>
+     <label for="facility-type">Facility type</label>
+     <select id="facility-type" name="facilityType">
+      <option value="Pharmaceutical cold storage">Pharmaceutical cold storage</option>
+      <option value="Food & beverage cold chain">Food & beverage cold chain</option>
+      <option value="Industrial HVAC">Industrial HVAC</option>
+      <option value="Other">Other</option>
      </select>
 
      <label for="message">What would you like to learn?</label>
      <textarea id="message" name="message" rows="4"></textarea>
 
+     <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
      <button class="btn btn-blue" type="submit">Request a pilot conversation</button>
+     <p class="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
      <p class="form-note">We reply within two business days. By submitting you agree to our <a href="/privacy">privacy policy</a>.</p>
     </form>
     <div class="side-note">
@@ -330,6 +334,38 @@ footer nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
       menu.classList.remove('open');
       btn.setAttribute('aria-expanded','false');
       btn.setAttribute('aria-label','Open menu');
+    });
+  });
+})();
+
+(function(){
+  var form = document.querySelector('form[name="pilot"]');
+  if(!form || !window.fetch) return;
+
+  var submitButton = form.querySelector('button[type="submit"]');
+  var status = form.querySelector('.form-status');
+
+  form.addEventListener('submit', function(event){
+    event.preventDefault();
+    status.textContent = '';
+    status.classList.remove('error');
+
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending...';
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(function(response){
+      if(!response.ok) throw new Error('Form submission failed');
+      form.reset();
+      status.textContent = 'Thanks for reaching out. We will reply within two business days.';
+    }).catch(function(){
+      status.textContent = 'We could not send your request. Please try again or email hello@nascentmind.space.';
+      status.classList.add('error');
+    }).finally(function(){
+      submitButton.disabled = false;
+      submitButton.textContent = 'Request a pilot conversation';
     });
   });
 })();
