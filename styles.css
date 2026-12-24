@@ -1,0 +1,387 @@
+:root {
+    --bg-obsidian: #050b14;
+    --bg-card: rgba(11, 18, 32, 0.82);
+    --border-subtle: rgba(0, 240, 255, 0.18);
+    --border-bright: rgba(0, 240, 255, 0.45);
+    --cyan: #00f0ff;
+    --gold: #ffb000;
+    --purple: #a855f7;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    background-color: var(--bg-obsidian);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    height: 100%;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Predictive Intent Scroll-Up Badge */
+.predictive-intent-badge {
+    position: fixed;
+    top: 76px;
+    right: 24px;
+    z-index: 90;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    background: rgba(5, 11, 20, 0.9);
+    border: 1px solid rgba(255, 176, 0, 0.35);
+    padding: 6px 12px;
+    border-radius: 4px;
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.predictive-intent-badge.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Cinematic Unveiling Curtain */
+.unveil-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: var(--bg-obsidian);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+.unveil-curtain.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.unveil-title {
+    font-family: var(--font-mono);
+    font-size: clamp(1.5rem, 4vw, 2.75rem);
+    letter-spacing: 0.35em;
+    color: var(--cyan);
+    text-shadow: 0 0 24px rgba(0, 240, 255, 0.45);
+}
+
+/* Background Interactive SVG Network */
+.network-bg-container {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(0, 240, 255, 0.08), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.08), transparent 45%);
+}
+
+.network-svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Fixed Floating Navigation Bar */
+.fixed-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    background: rgba(5, 11, 20, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.logo {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.2em;
+    color: var(--text-main);
+}
+
+.deck-indicator {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--cyan);
+    letter-spacing: 0.12em;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-family: var(--font-mono);
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--cyan);
+}
+
+/* Side Deck Pagination Tracker */
+.deck-pagination {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 95;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.deck-pagination .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid var(--cyan);
+    background: transparent;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.deck-pagination .dot.active {
+    background: var(--cyan);
+    transform: scale(1.25);
+    box-shadow: 0 0 10px var(--cyan);
+}
+
+/* Detached Slide Deck Container */
+.deck-container {
+    position: relative;
+    z-index: 10;
+    height: 100vh;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+.slide-section {
+    min-height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 88px 2rem 2rem;
+}
+
+.detached-card {
+    width: 100%;
+    max-width: 960px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 2.5rem;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+
+.slide-header-tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+}
+
+.badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--cyan);
+    background: rgba(0, 240, 255, 0.08);
+    border: 1px solid var(--border-bright);
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: clamp(1.85rem, 4vw, 3rem);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    color: #ffffff;
+}
+
+h2 {
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+    color: #ffffff;
+}
+
+h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+}
+
+p {
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-size: 0.98rem;
+}
+
+code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: var(--cyan);
+    background: rgba(0, 240, 255, 0.08);
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+/* CTA Buttons */
+.cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.75rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.4rem;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.btn.primary {
+    background: var(--cyan);
+    color: #050b14;
+}
+
+.btn.primary:hover {
+    background: #5cf5ff;
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+}
+
+.btn.secondary {
+    background: transparent;
+    color: var(--text-main);
+    border-color: var(--border-bright);
+}
+
+.btn.secondary:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    background: rgba(0, 240, 255, 0.06);
+}
+
+/* Grids (Systems, Research Stats, Telemetry) */
+.systems-grid,
+.research-stats-grid,
+.telemetry-widget {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+}
+
+.grid-item,
+.stat-card,
+.telemetry-metric {
+    background: rgba(5, 11, 20, 0.65);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 1.25rem;
+}
+
+.item-icon {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.1em;
+}
+
+.stat-number {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--cyan);
+    margin-bottom: 0.35rem;
+}
+
+.stat-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.metric-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+}
+
+.metric-value {
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.status-active {
+    color: #22c55e;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .fixed-nav {
+        padding: 0 1rem;
+    }
+    .nav-links {
+        display: none;
+    }
+    .deck-pagination {
+        right: 10px;
+    }
+    .slide-section {
+        padding: 76px 1.25rem 1.5rem;
+    }
+    .detached-card {
+        padding: 1.5rem;
+    }
+}
