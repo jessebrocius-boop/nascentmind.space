@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Fair World Market Protocol (FWMP): White Paper v2.1</title>
+    
+    <meta name="description" content="Explore the Fair World Market Protocol (FWMP) v2.1 by Nascent Labs & Technologies: state-governed, hardware-attested decentralized commerce, the AOLS Kernel, Minimal Computational Eloquence (MCE), and the Aurora V2 Triad of Truth grid-edge architecture.">
+    <meta name="keywords" content="Fair World Market Protocol, FWMP, Aurora Gate, AOLS Kernel, Minimal Computational Eloquence, MCE, Mechanistic Ledger, Triad of Truth, Aurora Smart Breaker, AG-BRK-QO250, AG-HUB-001, AG-ACT-50, Dispatcher AO, DePIN, SVSA, Hardware Attestation, Real-World Assets, RWA, Project Pools">
+    <meta name="author" content="Jesse Caine Brocius, Nascent Labs & Technologies, LLC">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        /* --- 1. MAIN DOCUMENT STYLES (FWMP White Paper v2.1) --- */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* Dark background */
+            color: #e2e8f0; /* Light text */
+            line-height: 1.65;
+        }
+        .container {
+            max-width: 940px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .header-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            background-image: linear-gradient(to right, #00f2fe, #4facfe);
+        }
+        .section-title {
+            color: #00f2fe;
+            border-bottom: 2px solid rgba(0, 242, 254, 0.3);
+            padding-bottom: 0.5rem;
+            margin-top: 2.75rem;
+        }
+        .abstract-box {
+            background-color: #161b22;
+            border-left: 5px solid #4facfe;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .meta-card {
+            background-color: #161b22;
+            border: 1px solid #2d3748;
+            border-radius: 0.5rem;
+            padding: 1rem 1.25rem;
+            margin-top: 1.25rem;
+            text-align: left;
+        }
+        .callout-box {
+            background-color: rgba(0, 242, 254, 0.06);
+            border: 1px solid rgba(0, 242, 254, 0.25);
+            border-radius: 0.5rem;
+            padding: 1.15rem 1.25rem;
+            margin-top: 1.25rem;
+        }
+        .list-style-disc li {
+            margin-left: 1.5rem;
+            list-style-type: disc;
+            margin-bottom: 0.45rem;
+        }
+        .list-style-decimal li {
+            margin-left: 1.5rem;
+            list-style-type: decimal;
+            margin-bottom: 0.45rem;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 0.15rem 0.55rem;
+            border-radius: 9999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+        .badge-complete {
+            background-color: rgba(16, 185, 129, 0.18);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+        .badge-active {
+            background-color: rgba(0, 242, 254, 0.15);
+            color: #00f2fe;
+            border: 1px solid rgba(0, 242, 254, 0.45);
+        }
+        .badge-planned {
+            background-color: rgba(148, 163, 184, 0.15);
+            color: #cbd5e1;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+        }
+        .disclaimer {
+            border-top: 1px solid #2d3748;
+            padding-top: 1.25rem;
+            font-size: 0.85rem;
+            color: #a0aec0;
+            margin-top: 3rem;
+        }
+        code {
+            background-color: #1f2937;
+            color: #7dd3fc;
+            padding: 0.1rem 0.35rem;
+            border-radius: 0.25rem;
+            font-size: 0.875em;
+        }
+
+        /* --- 2. LOGO STYLES (GOLD PHOTON ICON) --- */
+        .logo-container-wrapper {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            margin-top: 1rem;
+        }
+        .logo-symbol-container {
+            width: 100px;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .logo-symbol {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            overflow: hidden; 
+            clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #FFDD00, #C29100); 
+            padding: 6px; 
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.7); 
+        }
+        .logo-symbol::before {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            right: 3px;
+            bottom: 3px;
+            background-color: #0d1117;
+            clip-path: inherit;
+        }
+        .logo-text {
+            position: absolute;
+            z-index: 10;
+            text-align: center;
+            color: #FFDD00;
+            text-shadow: 0 0 8px rgba(255, 230, 0, 0.9);
+            font-weight: bold;
+            line-height: 1;
+            font-family: 'Inter', sans-serif;
+        }
+        .nascent {
+            font-size: 10px;
+            letter-spacing: 4px;
+            margin-bottom: 2px;
+        }
+        .labs {
+            font-size: 8px;
+            letter-spacing: 6px;
+        }
+        .data-packet {
+            position: absolute;
+            z-index: 8; 
+            background-color: #FFFF99;
+            box-shadow: 0 0 5px 2px rgba(255, 230, 0, 1), 0 0 12px 3px rgba(255, 230, 0, 0.8); 
+            opacity: 0;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+        }
+        @keyframes dataFlowA {
+            0% { transform: translate(-80px, 100px); opacity: 0; }
+            30% { opacity: 1.0; } 
+            70% { transform: translate(70px, -90px); opacity: 0.7; }
+            100% { transform: translate(-80px, 100px); opacity: 0; }
+        }
+        @keyframes dataFlowB {
+            0% { transform: translate(80px, 20px) scale(1); opacity: 0; }
+            25% { transform: translate(0px, 50px) scale(1.2); opacity: 1.0; }
+            50% { transform: translate(-50px, -10px) scale(0.9); opacity: 0.9; }
+            75% { transform: translate(30px, -60px) scale(1.1); opacity: 0.8; }
+            100% { transform: translate(80px, 20px) scale(1); opacity: 0; }
+        }
+        #packet1 { width: 3px; height: 3px; animation: dataFlowA 7.5s infinite ease-in-out; animation-delay: 0.5s; }
+        #packet2 { width: 4px; height: 4px; animation: dataFlowB 9.0s infinite ease-in-out; animation-delay: 2.0s; }
+        #packet3 { width: 3px; height: 3px; animation: dataFlowA 6.8s infinite ease-in-out; animation-delay: 4.1s; }
+        #packet4 { width: 2px; height: 2px; animation: dataFlowB 5.5s infinite ease-in-out; animation-delay: 1.0s; }
+        #packet5 { width: 4px; height: 4px; animation: dataFlowA 8.2s infinite ease-in-out; animation-delay: 5.3s; }
+        #packet6 { width: 3px; height: 3px; animation: dataFlowB 7.0s infinite ease-in-out; animation-delay: 3.5s; }
+        #packet7 { width: 2px; height: 2px; animation: dataFlowA 6.0s infinite ease-in-out; animation-delay: 0.1s; }
+        #packet8 { width: 4px; height: 4px; animation: dataFlowB 9.5s infinite ease-in-out; animation-delay: 6.5s; }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100">
+
+    <div class="container">
+
+        <div class="logo-container-wrapper">
+            <div class="logo-symbol-container">
+                <div class="logo-symbol">
+                    <div class="data-packet" id="packet1"></div>
+                    <div class="data-packet" id="packet2"></div>
+                    <div class="data-packet" id="packet3"></div>
+                    <div class="data-packet" id="packet4"></div>
+                    <div class="data-packet" id="packet5"></div>
+                    <div class="data-packet" id="packet6"></div>
+                    <div class="data-packet" id="packet7"></div>
+                    <div class="data-packet" id="packet8"></div>
+                    
+                    <div class="logo-text">
+                        <div class="nascent">NASCENT</div>
+                        <div class="labs">LABS</div>
+                    </div>
+                </div>
+            </div>
+            <p class="text-xs tracking-widest uppercase text-amber-400 mt-1">Nascent Labs &amp; Technologies, LLC &middot; auroraprotocol.org</p>
+        </div>
+
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-bold header-gradient mb-3">
+                The Fair World Market Protocol (FWMP)
+            </h1>
+            <h2 class="text-xl md:text-2xl text-gray-300 font-medium">
+                A White Paper on State-Governed, Hardware-Attested Decentralized Commerce and Grid-Edge Orchestration
+            </h2>
+            <p class="mt-3 text-sm text-gray-400 italic">
+                From First Principles to Autonomous Reality
+            </p>
+
+            <div class="meta-card text-xs text-gray-300 space-y-1.5">
+                <p><strong>Version:</strong> 2.1 (Current Position Baseline) &nbsp;|&nbsp; <strong>Date:</strong> January 1, 2027 &nbsp;|&nbsp; <strong>Location:</strong> North Las Vegas, NV</p>
+                <p><strong>Author:</strong> <span class="text-cyan-400">Jesse Caine Brocius</span>, Founder, CEO &amp; Principal Systems Architect, Nascent Labs &amp; Technologies, LLC (ORCID: <code>0009-0005-1466-0282</code>)</p>
+                <p><strong>IP &amp; Prior Art:</strong> U.S. Non-Provisional Utility Patent App. No. <code>19/467,882</code> &middot; U.S. Provisional Patent App. No. <code>63/974,447</code> (State-Governed Control Architecture) &middot; Zenodo DOIs: <code>10.5281/zenodo.22681035</code> &amp; <code>10.5281/zenodo.23873791</code> (<em>Toward a Mechanistic Ledger</em>)</p>
+            </div>
+        </header>
+
+        <!-- DOCUMENT REVISION HISTORY -->
+        <section class="mb-8">
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-cyan-400 mb-2">Document Revision History</h3>
+            <div class="overflow-x-auto rounded-lg border border-gray-800">
+                <table class="w-full text-xs text-left text-gray-300">
+                    <thead class="uppercase bg-gray-800 text-gray-200">
+                        <tr>
+                            <th scope="col" class="px-4 py-2.5">Version</th>
+                            <th scope="col" class="px-4 py-2.5">Date</th>
+                            <th scope="col" class="px-4 py-2.5">Author</th>
+                            <th scope="col" class="px-4 py-2.5">Summary of Architectural &amp; Operational Changes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="bg-gray-900 border-b border-gray-800">
+                            <td class="px-4 py-3 font-semibold text-white">1.0</td>
+                            <td class="px-4 py-3 whitespace-nowrap">2025-10-01</td>
+                            <td class="px-4 py-3 whitespace-nowrap">J. C. Brocius</td>
+                            <td class="px-4 py-3">Initial conceptual baseline: AIOS Protocol, Aurora Conductor, 3-Contract Architecture, Dispatcher AO, and NUGZ Cultivator genesis model.</td>
+                        </tr>
+                        <tr class="bg-gray-900 border-b border-gray-800">
+                            <td class="px-4 py-3 font-semibold text-white">2.0</td>
+                            <td class="px-4 py-3 whitespace-nowrap">2026-11-08</td>
+                            <td class="px-4 py-3 whitespace-nowrap">J. C. Brocius</td>
+                            <td class="px-4 py-3">Evolved AIOS into the Active Orthogonal Logic System (AOLS) Kernel under Minimal Computational Eloquence (MCE) bounds. Anchored FWMP in physical DePIN verification via the Aurora Smart Breaker (USPTO 63/974,447) and Mechanistic Ledger architecture. Transitioned genesis from NFT mints to RWA vault topologies, institutional grant tracks, and live field validation via Vegas Pro Maintenance.</td>
+                        </tr>
+                        <tr class="bg-gray-800/60">
+                            <td class="px-4 py-3 font-semibold text-cyan-400">2.1</td>
+                            <td class="px-4 py-3 whitespace-nowrap text-cyan-300">2027-01-01</td>
+                            <td class="px-4 py-3 whitespace-nowrap">J. C. Brocius</td>
+                            <td class="px-4 py-3">Locked Aurora V2 Decoupled <strong>Triad of Truth</strong> hardware architecture (<code>AG-BRK-QO250</code> First Witness, <code>AG-ACT-50/20</code> RX-only copper PLC Second Witness, <code>AG-HUB-001</code> Verifier of Truth), <code>no_std</code> Rust/C-ABI zero-allocation wire contract (v0.2), Self-Validating Sensor Architecture (SVSA), Non-Provisional Utility Patent App. <code>19/467,882</code>, and active Phase 3 transition aligned with Nevada's 2027 utility tariff and ratemaking restructuring.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ABSTRACT -->
+        <div class="abstract-box">
+            <h3 class="text-xl font-semibold mb-3 text-cyan-400">Abstract</h3>
+            <p class="italic text-gray-200">
+                The modern digital and physical marketplace suffers from centralized rent extraction, unverified off-chain oracle assumptions, and economic models that sever creators and physical operators from the long-term value they generate. The <strong>Fair World Market Protocol (FWMP)</strong>—operating as the <strong>Aurora Gate</strong>—presents a deterministic paradigm: a decentralized commerce and physical resource ecosystem governed by the <strong>Aurora Network</strong> and built upon the <strong>Active Orthogonal Logic System (AOLS) Kernel</strong>. Moving beyond purely speculative Web3 mechanics, FWMP v2.1 integrates a three-contract settlement architecture, <strong>Product Fracturing</strong> for intellectual property and Real-World Assets (RWAs), and hardware-attested physical telemetry enforced by the decoupled <strong>Triad of Truth</strong> edge architecture. By coupling zero-allocation, state-governed logic with silicon-fingerprinted edge hardware, the protocol establishes a self-sustaining, cryptographically verifiable market for both digital assets and physical infrastructure.
+            </p>
+        </div>
+
+        <!-- SECTION 1 -->
+        <h3 class="section-title text-2xl font-semibold">1. Introduction: The Problem with Centralized &amp; Unverified Systems</h3>
+        <p class="mt-4">Current commercial and decentralized infrastructure systems suffer from four structural failure modes:</p>
+        <ul class="list-style-disc ml-6 mt-3 text-gray-300">
+            <li><strong>Centralization &amp; Value Extraction:</strong> Legacy platforms operate as rent-seeking intermediaries, extracting disproportionate fees while controlling market access, routing, and data sovereignty.</li>
+            <li><strong>Lack of Perpetual Royalties:</strong> Creators, engineers, and field operators are routinely confined to one-time transactional payouts, excluded from the compounding downstream value their work generates.</li>
+            <li><strong>Friction in Multi-Party Collaboration:</strong> Complex legal overhead and manual revenue splits stifle agile, cross-disciplinary engineering and commercial execution.</li>
+            <li><strong>The Oracle &amp; Verification Gap:</strong> Traditional smart contracts and cloud-polled Virtual Power Plants (VPPs) cannot verify physical reality at sub-second fault timescales without trusted intermediaries. This forces utilities to apply <strong>40–70% capacity haircuts</strong> to legacy VPP estimates and leaves supply chains vulnerable to baseline manipulation and phantom settlement claims.</li>
+        </ul>
+        <div class="callout-box text-sm text-gray-200">
+            <strong>The 2027 Grid-Edge Catalyst:</strong> In Nevada alone, 39 proposed data centers are requesting roughly 3&times; peak capacity (projected to represent 64% of state electricity sales by 2036). As of <strong>January 1, 2027</strong>, NV Energy ratepayers statewide began funding a $275M self-insured wildfire liability pool ($0.00151/kWh North; $0.00009/kWh South), with alternative ratemaking slated for Northern Nevada in <strong>February 2027</strong> and Southern Nevada's contested $0.14/kW daily 15-minute demand charge currently scheduled for <strong>July 1, 2027</strong> following a six-month delay. This regulatory turbulence underscores the urgent need for deterministic, sub-20 ms local load orchestration without requiring $3,500–$10,000+ full smart-panel replacements.
+        </div>
+        <p class="mt-4">
+            Addressing these failures requires systems governed by <strong>Minimal Computational Eloquence (MCE)</strong>—architectures that are deterministic, state-governed, and cryptographically anchored from the silicon layer to the settlement ledger.
+        </p>
+
+        <!-- SECTION 2 -->
+        <h3 class="section-title text-2xl font-semibold">2. The Vision: A Mechanistic Ledger &amp; Quantum Sovereignty</h3>
+        <p class="mt-4">The FWMP is engineered as a <strong>mechanistic ledger</strong> anchored in <strong>Truth Through Embodiment</strong>—where economic settlement is bound directly to irreversible physical events and verified state transitions:</p>
+        <ul class="list-style-disc ml-6 mt-3 text-gray-300">
+            <li><strong>Intrinsic &amp; Perpetual Value:</strong> Enforced programmatically via deterministic, state-governed smart contracts.</li>
+            <li><strong>Quantum Sovereignty (S<sub>Q</sub>):</strong> Raw telemetry, identity keys, and operational state remain under the cryptographic custody of the originating node, permitting selective zero-knowledge or hardware-signed attestation without surrendering underlying data custody.</li>
+            <li><strong>Trustless Collaboration:</strong> Automated through on-chain <strong>Project Pools</strong> that execute instant, zero-drift revenue splits.</li>
+            <li><strong>Hardware-Attested Reality:</strong> Physical work, service dispatch, and grid-edge energy curtailment are verified at the point of origin via secure hardware enclaves before settlement occurs.</li>
+            <li><strong>Orthogonal Governance:</strong> Market stability and logistics are orchestrated impartially by the Aurora conductor without human bottlenecks or discretionary interference.</li>
+        </ul>
+
+        <!-- SECTION 3 -->
+        <h3 class="section-title text-2xl font-semibold">3. The Foundation: The AOLS Kernel, MCE &amp; SVSA</h3>
+        <p class="mt-4">
+            The foundational AIOS Protocol from Version 1.0 has matured into the <strong>Active Orthogonal Logic System (AOLS) Kernel</strong>—a state-governed control architecture (protected under USPTO Non-Provisional Utility Patent App. No. <code>19/467,882</code> and Provisional App. No. <code>63/974,447</code>) engineered for zero-allocation, deterministic execution.
+        </p>
+        <h4 class="text-xl font-semibold mt-5 text-cyan-400">Core Principles of the AOLS Kernel</h4>
+        <ul class="list-style-disc ml-6 mt-2 text-gray-300">
+            <li><strong>Cryptographic Hardware Authentication:</strong> Edge nodes and autonomous agents authenticate identity and state transitions via hardware-bound secure elements (NXP <code>SE050/SE052F</code>, Common Criteria EAL 6+, native Ed25519 signatures) and strictly monotonic <code>epoch_seq</code> counters with fail-closed saturation guards.</li>
+            <li><strong>Orthogonal State Isolation:</strong> Safety-critical physical operations (such as UL 489 analog circuit protection) remain strictly decoupled from digital sensing, telemetry, and governance partitions across a &ge;6.4 mm (8.0 mm target) galvanic isolation barrier.</li>
+            <li><strong>Bounded Execution (MCE Compliance):</strong> Hot-path kernel and wire logic execute in <code>#![no_std]</code> Rust and C11/C++17 with zero dynamic heap allocation, compile-time fixed frame layouts, tiered proof routing, and append-only WORM (Write-Once-Read-Many) ledger receipts.</li>
+            <li><strong>Self-Validating Sensor Architecture (SVSA):</strong> Measurement validity is treated as a seven-layer verification invariant—<em>Physical Evidence &cap; Electrical Integrity &cap; Temporal Integrity &cap; Calibration Integrity &cap; Data Integrity</em>—operating strictly behind a one-way, observe-only boundary so diagnostics can never interfere with passive protection paths.</li>
+            <li><strong>Mechanistic Auditability:</strong> Every state transition and dispatch event is logged with SHA-256 manifest verification (per <code>ICD-DAO-SUB-001</code> enclave specifications), maintaining an immutable audit trail across local SQLite (WAL) Merkle-chained ledgers and on-chain settlement layers.</li>
+        </ul>
+
+        <!-- SECTION 4 -->
+        <h3 class="section-title text-2xl font-semibold">4. The Conductor: The Aurora Network &amp; DePIN Edge</h3>
+        <p class="mt-4">
+            <strong>Aurora</strong> serves as the autonomous conductor of the Fair World Market, bridging deterministic digital contract execution with physical Decentralized Physical Infrastructure Networks (DePIN) under Nascent Labs' five Epistemic Verification Standards: <em>Empirical Epistemology, Transparent Provenance, Cryptographic Mathematical Realism, Empirical Observation,</em> and <em>Inter-Subjective Verification</em>.
+        </p>
+        <h4 class="text-xl font-semibold mt-5 text-cyan-400">Aurora's Primary Functions</h4>
+        <ul class="list-style-disc ml-6 mt-2 text-gray-300">
+            <li><strong>Orchestrate the 3-Contract System:</strong> Act as the deterministic, trustless state verifier in every transaction across the <strong>Aurora Gate</strong>.</li>
+            <li><strong>Verify Physical &amp; Digital Proofs:</strong> Validate IP provenance on-chain alongside hardware-signed telemetry frames from physical edge devices (including the Aurora V2 Triad of Truth hardware suite).</li>
+            <li><strong>Generate &amp; Anchor Metadata:</strong> Procedurally generate and hash verifiable metadata for digital IP, field service work orders, and grid-edge curtailment events.</li>
+            <li><strong>Enforce Market &amp; Liquidity Rules:</strong> Autonomously execute Project Pool distributions, RWA vault settlements, and verified wholesale demand-response accounting.</li>
+        </ul>
+
+        <!-- SECTION 5 -->
+        <h3 class="section-title text-2xl font-semibold">5. The Economic Engine: FWMP Tokenomics &amp; Architecture</h3>
+        
+        <h4 class="text-xl font-semibold mt-5 text-cyan-400">5.1 The Three-Contract Architecture</h4>
+        <p class="mt-2">Every FWMP transaction executes across three orthogonal state contracts:</p>
+        <ol class="list-style-decimal ml-6 mt-2 text-gray-300">
+            <li><strong>The Seller / Provider Contract:</strong> Defines the asset, service deliverable, or verified physical capacity (e.g., curtailable load or completed field dispatch).</li>
+            <li><strong>The Buyer / Offtaker Contract:</strong> Escrows liquidity and defines acceptance criteria.</li>
+            <li><strong>The Conductor Contract (Aurora Gate):</strong> Verifies cryptographic proofs of execution and ownership before atomically settling the exchange without a centralized intermediary.</li>
+        </ol>
+        
+        <h4 class="text-xl font-semibold mt-5 text-cyan-400">5.2 Product Fracturing &amp; RWA Tokenomics</h4>
+        <p class="mt-2">The FWMP generalizes "product fracturing" across both intellectual property and physical infrastructure:</p>
+        <ul class="list-style-disc ml-6 mt-2 text-gray-300">
+            <li><strong>Parent Utility Token:</strong> Represents the root IP, master service contract, or physical RWA vault topology.</li>
+            <li><strong>10,000 Child Contracts:</strong> The Parent token can be fractured into up to 10,000 discrete units, enabling granular retail sales, B2B bulk licensing, or fractionalized liquidity participation while preserving cryptographic lineage to the root origin.</li>
+        </ul>
+        
+        <h4 class="text-xl font-semibold mt-5 text-cyan-400">5.3 Collaborative Creation: Project Pools &amp; RWA Vault Topologies</h4>
+        <p class="mt-2">
+            Project Pools replace high-friction legal joint ventures with deterministic on-chain agreements. Contributors lock in equity and royalty weights prior to execution, ensuring all downstream revenue and licensing fees route automatically and perpetually to contributor wallets upon settlement:
+        </p>
+        <ul class="list-style-disc ml-6 mt-2 text-gray-300">
+            <li><strong>Hardware Deployment Pools:</strong> Aggregate capital from credit union liquidity protocols and institutional participants to finance physical batches of Aurora V2 hardware kits (<code>AG-BRK-QO250</code>, <code>AG-HUB-001</code>, and <code>AG-ACT-50/20</code>).</li>
+            <li><strong>Verified Yield Routing:</strong> As Dispatcher AO work orders settle or wholesale demand-response (FERC Order 2222) curtailments are cryptographically attested by Layer 3 NXP <code>SE050/SE052F</code> hardware signatures, settlement revenues flow through the Aurora Gate and split deterministically across the RWA Vault, field operators, and IP holders.</li>
+            <li><strong>Zero-Drift Accounting:</strong> Enforced via SHA-256 manifest verification and continuous mathematical runtime governance, eliminating manual escrow reconciliation and intermediary servicing fees.</li>
+        </ul>
+
+        <!-- SECTION 6 -->
+        <h3 class="section-title text-2xl font-semibold">6. Commercial Applications: Dispatcher AO &amp; Aurora Smart Breaker V2</h3>
+
+        <h4 class="text-xl font-semibold mt-5 text-cyan-400">6.1 Dispatcher AO (Autonomous Field Service Orchestration)</h4>
+        <p class="mt-2">
+            <strong>Dispatcher AO</strong> is the flagship software implementation built on the AOLS Kernel. Operating as an autonomous, locally resilient field service orchestration engine, it bypasses legacy lead-generation intermediaries through deterministic scheduling, offline state persistence, and direct peer-to-peer routing.
+        </p>
+        <ul class="list-style-disc ml-6 mt-2 text-gray-300">
+            <li><strong>Live Proving Ground:</strong> Operationalized in North Las Vegas through <strong>Vegas Pro Maintenance</strong>, serving as the real-world intake, diagnostic, and field-testing unit.</li>
+            <li><strong>Tech-a-pedia Integration:</strong> Continuously refines diagnostic accuracy and work-order scoping through a structured technical knowledge feedback loop.</li>
+        </ul>
+
+        <h4 class="text-xl font-semibold mt-6 text-cyan-400">6.2 Aurora V2: The Decoupled "Triad of Truth" Architecture</h4>
+        <p class="mt-2">
+            First-generation smart breakers attempt to pack a 50A switching relay, power supply, and radio inside a cramped 1.50-inch panel cavity—creating severe I<sup>2</sup>R contact heating, 10 kA relay-weld risks, and utility resistance to firmware in the fault path. <strong>Aurora V2</strong> resolves these failure modes through a strict separation of duties across three hardware roles governed by locked wire contract <code>v0.2</code> (<code>AURORA_PROTO_VER_V2 = 0x02</code>):
+        </p>
+        <ul class="list-style-disc ml-6 mt-3 text-gray-300">
+            <li><strong>First Witness — Witness Breaker (<code>AG-BRK-QO250</code>):</strong> Drop-in 2-pole Square D QO250 breaker with its factory UL 489 thermal-magnetic safety core completely untouched and <strong>zero internal switching relays</strong>. Silicon-fingerprinted via NXP <code>SE050/SE052F</code> (Ed25519), it performs galvanically isolated Rogowski coil metrology and transmits 92-byte signed sub-GHz IEEE 802.15.4 frames—including a sub-20 ms (12–15.5 ms target) <strong>Death Cry</strong> outage packet powered by a ~50 mJ capacitive hold-up bank.</li>
+            <li><strong>Second Witness — Replaceable Inline Whip (<code>AG-ACT-50</code> / <code>AG-ACT-20</code>):</strong> DIY consumer-installable (&lt;60 seconds, zero electrician labor) inline pass-through actuator (240V/50A NEMA 14-50 and 120V/15A–20A SKUs) operating in open ambient air with a 60A–90A magnetic latching relay. Engineered with <strong>zero RF antenna</strong> and strictly <strong>receive-only (RX-only) copper Power-Line Communication (PLC)</strong> over existing branch wiring, it has zero upstream attack surface and pairs in 15 seconds via a factory-signed passive NFC tag (<code>ST25DV04K</code>).</li>
+            <li><strong>Verifier of Truth — Aurora Smart Hub (<code>AG-HUB-001</code>):</strong> Silicon-fingerprinted (NXP <code>SE050/SE052F</code>) edge coordinator with 2–4 hour LiFePO4 backup and an append-only SQLite WAL / Merkle-chained local ledger. The Hub injects signed 80-byte one-way copper PLC commands (<code>ACTUATOR_CMD</code>) across L1/L2 conductors and confirms <strong>Verified Truth</strong> strictly when the First Witness (Breaker) independently measures and signs the physical current drop (<code>CURTAILMENT_PROOF</code>) executed by the Second Witness (Whip).</li>
+        </ul>
+
+        <!-- FIGURE 1 TABLE -->
+        <p class="mt-6 text-sm font-semibold text-cyan-400">Figure 1: Aurora V2 Decoupled Triad of Truth &amp; Physical-Digital Boundary</p>
+        <div class="mt-2 overflow-x-auto rounded-lg border border-gray-700">
+            <table class="w-full text-xs md:text-sm text-left text-gray-300">
+                <thead class="text-xs uppercase bg-gray-800 text-gray-200">
+                    <tr>
+                        <th scope="col" class="px-4 py-3">Role / Partition</th>
+                        <th scope="col" class="px-4 py-3">Hardware &amp; Transport Boundary</th>
+                        <th scope="col" class="px-4 py-3">Primary Functional Guarantees</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="bg-gray-900 border-b border-gray-800">
+                        <td class="px-4 py-3 font-semibold text-white">Layer 1: Analog Protection<br><span class="text-xs text-gray-400 font-normal">(Inside AG-BRK-QO250)</span></td>
+                        <td class="px-4 py-3">Unmodified Square D QO250 UL 489 thermal-magnetic trip core; zero internal relays or motorized linkages</td>
+                        <td class="px-4 py-3">Unconditional analog overcurrent protection (10 kA AIR baseline); zero firmware in safety trip loop; manual handle reset.</td>
+                    </tr>
+                    <tr class="bg-gray-900 border-b border-gray-800">
+                        <td class="px-4 py-3 font-semibold text-white">Galvanic Isolation Barrier</td>
+                        <td class="px-4 py-3">&ge;6.4 mm creepage/clearance (8.0 mm target), 2,500 V RMS dielectric withstand</td>
+                        <td class="px-4 py-3">Strict electrical separation between line-voltage load path and low-voltage sensing/attestation partitions.</td>
+                    </tr>
+                    <tr class="bg-gray-900 border-b border-gray-800">
+                        <td class="px-4 py-3 font-semibold text-cyan-300">First Witness<br><span class="text-xs text-gray-400 font-normal">(AG-BRK-QO250 Layers 2–3)</span></td>
+                        <td class="px-4 py-3">Air-core PCB Rogowski coils, ~50 mJ hold-up bank, NXP <code>SE050/SE052F</code>, 915 MHz IEEE 802.15.4 TX (92-byte packed frames)</td>
+                        <td class="px-4 py-3">Hardware-signed metrology, 12–15.5 ms Death Cry on power loss, and independent <code>CURTAILMENT_PROOF</code> attestation.</td>
+                    </tr>
+                    <tr class="bg-gray-900 border-b border-gray-800">
+                        <td class="px-4 py-3 font-semibold text-amber-300">Second Witness<br><span class="text-xs text-gray-400 font-normal">(AG-ACT-50 / AG-ACT-20)</span></td>
+                        <td class="px-4 py-3">Open-air inline whip, 60A–90A latching relay, strictly RX-only L1/L2 Copper PLC (zero RF antenna), passive <code>ST25DV04K</code> NFC</td>
+                        <td class="px-4 py-3">DIY plug-in load shedding with open-air thermal margin, zero upstream spoofing surface, and 15-second NFC replacement pairing.</td>
+                    </tr>
+                    <tr class="bg-gray-900">
+                        <td class="px-4 py-3 font-semibold text-emerald-300">Verifier of Truth<br><span class="text-xs text-gray-400 font-normal">(AG-HUB-001)</span></td>
+                        <td class="px-4 py-3">NXP <code>SE050/SE052F</code>, L1/L2 split-phase PLC TX (80-byte signed frames), 915 MHz RX, LiFePO4 backup, SQLite WAL Merkle ledger</td>
+                        <td class="px-4 py-3">Deterministic 4-state verification loop; grants Verified Truth strictly when First Witness corroborates Second Witness load drop.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="mt-2 text-xs text-gray-400 italic">
+            Caption 1: Aurora V2 Triad of Truth — Decouples unconditional UL 489 panel safety and cryptographic witnessing (<code>AG-BRK-QO250</code>) from open-air downstream load actuation (<code>AG-ACT-50/20</code>), coordinated and verified locally by <code>AG-HUB-001</code>.
+        </p>
+
+        <!-- SECTION 7 -->
+        <h3 class="section-title text-2xl font-semibold">7. Capital Formation &amp; Ecosystem Genesis</h3>
+        <p class="mt-4">
+            Ecosystem capitalization has fully transitioned from retail NFT mint mechanics (the legacy v1.0 NUGZ Cultivator concept) to institutional R&amp;D tracks, pre-seed validation capital, commercial service cash flow, and RWA liquidity architecture:
+        </p>
+        <ul class="list-style-disc ml-6 mt-3 text-gray-300">
+            <li><strong>Pre-Seed &amp; Non-Dilutive R&amp;D Tracks:</strong> Executing a <strong>$500,000, 12-month TRL 3–5 Validation &amp; Pilot Program</strong> alongside institutional R&amp;D grant pipelines for Aurora V2 hardware bench validation and high-power testing.</li>
+            <li><strong>Physical Facilities &amp; Field Operations:</strong> Anchored at Nascent Labs &amp; Technologies' commercial facility in North Las Vegas, NV (leased October 2026), generating continuous field telemetry and operational cash flow through <strong>Vegas Pro Maintenance</strong>.</li>
+            <li><strong>RWA Vault Topologies:</strong> Structuring credit union liquidity protocols and asset-backed Project Pools to finance fleet-scale grid-edge hardware deployment and software scaling.</li>
+        </ul>
+
+        <!-- SECTION 8 -->
+        <h3 class="section-title text-2xl font-semibold">8. Updated Roadmap (v2.1 — Q1 2027 Active Baseline)</h3>
+        <div class="mt-4 overflow-x-auto rounded-lg border border-gray-700">
+            <table class="w-full text-sm text-left text-gray-300">
+                <thead class="text-xs uppercase bg-gray-800 text-gray-200">
+                    <tr>
+                        <th scope="col" class="px-5 py-3">Phase</th>
+                        <th scope="col" class="px-5 py-3">Window</th>
+                        <th scope="col" class="px-5 py-3">Status</th>
+                        <th scope="col" class="px-5 py-3">Key Milestones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="bg-gray-900 border-b border-gray-800">
+                        <td class="px-5 py-4 font-medium text-white whitespace-nowrap">1: Foundation</td>
+                        <td class="px-5 py-4 whitespace-nowrap">Q4 2025 – Q3 2026</td>
+                        <td class="px-5 py-4"><span class="status-badge badge-complete">Completed</span></td>
+                        <td class="px-5 py-4">Filed USPTO Provisional Patent <code>63/974,447</code> (Mar 2026). Published <em>Toward a Mechanistic Ledger</em> on Zenodo. Initialized Dispatcher AO repository and UI telemetry loop.</td>
+                    </tr>
+                    <tr class="bg-gray-900 border-b border-gray-800">
+                        <td class="px-5 py-4 font-medium text-white whitespace-nowrap">2: Proving Ground</td>
+                        <td class="px-5 py-4 whitespace-nowrap">Q4 2026</td>
+                        <td class="px-5 py-4"><span class="status-badge badge-complete">Completed</span></td>
+                        <td class="px-5 py-4">Executed North Las Vegas commercial facility lease (Oct 2026). Submitted Breakthrough Energy Fellows Cohort 7 Concept Paper (Nov 2026). Filed USPTO Non-Provisional Utility Patent App. <code>19/467,882</code>. Locked Aurora V2 Triad of Truth specs, <code>no_std</code> Rust/C-ABI wire contract (v0.2), and SVSA/Lumen-Cage EVT-0 runbooks (Dec 2026).</td>
+                    </tr>
+                    <tr class="bg-gray-800/70 border-b border-gray-700">
+                        <td class="px-5 py-4 font-medium text-cyan-300 whitespace-nowrap">3: Hardware &amp; Kernel Validation</td>
+                        <td class="px-5 py-4 whitespace-nowrap text-cyan-200">Q1 2027 – Q4 2027</td>
+                        <td class="px-5 py-4"><span class="status-badge badge-active">Active</span></td>
+                        <td class="px-5 py-4">Execute TRL 4–5 bench and high-power lab validation of <code>AG-BRK-QO250</code>, <code>AG-HUB-001</code>, and Phase 2 <code>AG-ACT-50/20</code> whips (N=10 donor gate). Deploy AOLS/FWMP testnet for Project Pools, RWA Vaults, and Dispatcher AO settlement. Target Nevada demand-charge field pilots.</td>
+                    </tr>
+                    <tr class="bg-gray-900">
+                        <td class="px-5 py-4 font-medium text-white whitespace-nowrap">4: Mainnet &amp; Fleet Scaling</td>
+                        <td class="px-5 py-4 whitespace-nowrap">2028+</td>
+                        <td class="px-5 py-4"><span class="status-badge badge-planned">Planned</span></td>
+                        <td class="px-5 py-4">Complete NRTL/UL certification path (UL 489, UL 498/60730-1, UL 916, FCC Part 15). Launch FWMP Mainnet (Aurora Gate) integrating verified FERC Order 2222 DER curtailment and autonomous field service settlement.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- SECTION 9 -->
+        <h3 class="section-title text-2xl font-semibold">9. Conclusion</h3>
+        <p class="mt-4">
+            The <strong>Fair World Market Protocol v2.1</strong> closes the divide between decentralized software logic and physical-world verification. By uniting the deterministic <strong>AOLS Kernel</strong>, the <strong>Three-Contract Architecture</strong>, and hardware-attested edge systems—spanning <strong>Dispatcher AO</strong> and the decoupled <strong>Aurora V2 Triad of Truth</strong>—Nascent Labs &amp; Technologies establishes a mathematically rigorous, state-governed foundation for autonomous commerce and firm grid-edge orchestration.
+        </p>
+
+        <div class="disclaimer">
+            <p><strong>Disclaimer:</strong> This document contains forward-looking technical and architectural statements. Execution timelines are subject to R&amp;D validation gates, regulatory certifications (including UL/NRTL and FCC listings), and market conditions. This document does not constitute an offer to sell or a solicitation of an offer to buy any security or financial instrument.</p>
+            <p class="mt-3"><strong>Keywords:</strong> Fair World Market Protocol, FWMP, Aurora Gate, AOLS Kernel, Minimal Computational Eloquence, MCE, Mechanistic Ledger, State-Governed Control Architecture, Triad of Truth, Aurora Smart Breaker, AG-BRK-QO250, AG-HUB-001, AG-ACT-50, Dispatcher AO, Self-Validating Sensor Architecture, SVSA, Quantum Sovereignty, DePIN, Hardware Attestation, Real-World Assets, RWA, Project Pools.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
